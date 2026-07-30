@@ -1,0 +1,254 @@
+/* =========================
+   DESIGN TOKENS
+========================= */
+
+:root {
+  color-scheme: light;
+
+  /* Colors */
+  --color-background: #f7f4ed;
+  --color-surface: #fffdf8;
+  --color-text: #20201e;
+  --color-muted: #595852;
+  --color-accent: #76512f;
+  --color-border: #c9c3b8;
+  --color-focus: #075fbe;
+  --color-quote-background: #eee7da;
+
+  /* Fluid typography scale */
+  --size-step--1: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+  --size-step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --size-step-1: clamp(1.2rem, 1.08rem + 0.6vw, 1.5rem);
+  --size-step-2: clamp(1.55rem, 1.3rem + 1.2vw, 2.25rem);
+  --size-step-3: clamp(2.35rem, 1.65rem + 3.4vw, 4.75rem);
+  --size-drop-cap: clamp(3.5rem, 2.8rem + 3vw, 5rem);
+
+  /* Fluid spacing scale */
+  --space-1: clamp(0.5rem, 0.42rem + 0.4vw, 0.75rem);
+  --space-2: clamp(0.75rem, 0.6rem + 0.7vw, 1.25rem);
+  --space-3: clamp(1rem, 0.75rem + 1.2vw, 1.75rem);
+  --space-4: clamp(1.5rem, 1rem + 2.2vw, 3rem);
+  --space-5: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+
+  /* Layout */
+  --article-measure: 70ch;
+  --page-inline-padding: clamp(1rem, 4vw, 4rem);
+  --border-radius: 0.35rem;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body,
+h1,
+h2,
+p,
+blockquote {
+  margin: 0;
+}
+
+body {
+  min-block-size: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+  font-size: var(--size-step-0);
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.25rem;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+main {
+  padding-block: var(--space-5);
+  padding-inline: var(--page-inline-padding);
+}
+
+.magazine-article {
+  inline-size: min(100%, 78rem);
+  margin-inline: auto;
+  background: var(--color-surface);
+  border-block-start: 0.4rem solid var(--color-accent);
+  box-shadow: 0 1rem 3rem rgb(32 32 30 / 10%);
+  padding-block: var(--space-5);
+  padding-inline: clamp(1rem, 2vw + 0.75rem, 4.5rem);
+}
+
+
+/* =========================
+   ARTICLE HEADER
+========================= */
+
+.article-header {
+  max-inline-size: var(--article-measure);
+  margin-inline: auto;
+  padding-block-end: var(--space-4);
+  border-block-end: 0.0625rem solid var(--color-border);
+}
+
+.article-category {
+  color: var(--color-accent);
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+  font-size: var(--size-step--1);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+
+  text-box: trim-both cap alphabetic;
+  -webkit-text-box-trim: trim-both;
+  -webkit-text-box-edge: cap alphabetic;
+}
+
+.article-title {
+  max-inline-size: 18ch;
+  margin-block-start: var(--space-2);
+  font-size: var(--size-step-3);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+
+  text-box: trim-both cap alphabetic;
+  -webkit-text-box-trim: trim-both;
+  -webkit-text-box-edge: cap alphabetic;
+}
+
+.article-lead {
+  max-inline-size: 55ch;
+  margin-block-start: var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--size-step-1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.article-meta {
+  margin-block-start: var(--space-3);
+  color: var(--color-muted);
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+  font-size: var(--size-step--1);
+  line-height: 1.5;
+}
+
+
+/* =========================
+   ARTICLE BODY
+========================= */
+
+.article-body {
+  max-inline-size: var(--article-measure);
+  margin-inline: auto;
+  padding-block-start: var(--space-4);
+}
+
+.article-body p {
+  max-inline-size: var(--article-measure);
+  font-size: var(--size-step-0);
+  text-wrap: pretty;
+}
+
+.article-body p + p {
+  margin-block-start: var(--space-2);
+}
+
+.article-body h2 {
+  margin-block-start: var(--space-4);
+  margin-block-end: var(--space-2);
+  font-size: var(--size-step-2);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.article-body blockquote {
+  margin-block: var(--space-4);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-3);
+  border-inline-start: 0.3rem solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background: var(--color-quote-background);
+  color: var(--color-text);
+  font-size: var(--size-step-1);
+  font-style: italic;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+
+/* =========================
+   DROP CAP
+========================= */
+
+.drop-cap {
+  float: inline-start;
+  margin-block-start: 0.08em;
+  margin-inline-end: 0.12em;
+  color: var(--color-accent);
+  font-size: var(--size-drop-cap);
+  font-weight: 700;
+  line-height: 0.72;
+
+  text-box: trim-both cap alphabetic;
+  -webkit-text-box-trim: trim-both;
+  -webkit-text-box-edge: cap alphabetic;
+}
+
+
+/* =========================
+   TEXT-BOX FALLBACKS
+========================= */
+
+@supports not (text-box: trim-both cap alphabetic) {
+  .article-category {
+    line-height: 1;
+  }
+
+  .article-title {
+    line-height: 0.98;
+  }
+
+  .drop-cap {
+    position: relative;
+    inset-block-start: 0.05em;
+    line-height: 0.72;
+  }
+}
